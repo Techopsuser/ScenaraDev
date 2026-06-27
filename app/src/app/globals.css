@@ -1,0 +1,459 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ───────── LIGHT theme (default :root) ───────── */
+:root {
+  --radius: 0.75rem;
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #E50914;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #0a0a0a;
+  --muted: #f4f4f5;
+  --muted-foreground: #52525b;
+  --accent: #f4f4f5;
+  --accent-foreground: #0a0a0a;
+  --destructive: #dc2626;
+  --border: #e4e4e7;
+  --input: #f4f4f5;
+  --ring: #E50914;
+  --success: #00a152;
+  --warning: #c98a00;
+  --info: #0095c9;
+  --chart-1: #E50914;
+  --chart-2: #00a152;
+  --chart-3: #0095c9;
+  --chart-4: #c98a00;
+  --chart-5: #B20710;
+  --sidebar: #fafafa;
+  --sidebar-foreground: #0a0a0a;
+  --sidebar-primary: #E50914;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f4f4f5;
+  --sidebar-accent-foreground: #0a0a0a;
+  --sidebar-border: #e4e4e7;
+  --sidebar-ring: #E50914;
+  --sv-surface: #ffffff;
+  --sv-surface-2: #f8f8f9;
+  --sv-grid-line: rgba(0, 0, 0, 0.05);
+  --sv-code-bg: #f4f4f5;
+  --sv-code-text: #166534;
+}
+
+/* ───────── DARK theme ───────── */
+.dark {
+  --background: #050505;
+  --foreground: #ffffff;
+  --card: #161616;
+  --card-foreground: #ffffff;
+  --popover: #121212;
+  --popover-foreground: #ffffff;
+  --primary: #E50914;
+  --primary-foreground: #ffffff;
+  --secondary: #1c1c1c;
+  --secondary-foreground: #ffffff;
+  --muted: #181818;
+  --muted-foreground: #a0a0a0;
+  --accent: #1f1f1f;
+  --accent-foreground: #ffffff;
+  --destructive: #ff3b3b;
+  --border: #252525;
+  --input: #1f1f1f;
+  --ring: #E50914;
+  --success: #00C853;
+  --warning: #FFAB00;
+  --info: #00B8FF;
+  --chart-1: #E50914;
+  --chart-2: #00C853;
+  --chart-3: #00B8FF;
+  --chart-4: #FFAB00;
+  --chart-5: #B20710;
+  --sidebar: #0a0a0a;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #E50914;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1a1a1a;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #1f1f1f;
+  --sidebar-ring: #E50914;
+  --sv-surface: #161616;
+  --sv-surface-2: #101010;
+  --sv-grid-line: rgba(255, 255, 255, 0.04);
+  --sv-code-bg: #0d0d0d;
+  --sv-code-text: #6ee7b7;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: rgba(229, 9, 20, 0.25);
+    color: inherit;
+  }
+}
+
+/* ───────── Custom scrollbar ───────── */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--sv-surface-2);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 6px;
+  border: 2px solid var(--sv-surface-2);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* ───────── Brand utilities ───────── */
+.sv-glow {
+  box-shadow: 0 0 40px -8px rgba(229, 9, 20, 0.45);
+}
+.sv-glow-strong {
+  box-shadow: 0 0 60px -5px rgba(229, 9, 20, 0.6), 0 0 20px -5px rgba(229, 9, 20, 0.5);
+}
+.sv-text-glow {
+  text-shadow: 0 0 24px rgba(229, 9, 20, 0.55);
+}
+.sv-gradient-text {
+  background: linear-gradient(110deg, var(--foreground) 0%, var(--foreground) 40%, var(--primary) 70%, #ff5a5f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.sv-grid-bg {
+  background-image:
+    linear-gradient(var(--sv-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--sv-grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.sv-radial-fade {
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+.sv-card {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--card) 92%, transparent) 0%, color-mix(in srgb, var(--sv-surface-2) 92%, transparent) 100%);
+  border: 1px solid var(--border);
+}
+.sv-card-hover {
+  transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+.sv-card-hover:hover {
+  border-color: color-mix(in srgb, var(--primary) 50%, transparent);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px -12px rgba(229,9,20,0.25);
+}
+
+/* ───────── Animations ───────── */
+@keyframes sv-pulse-ember {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .7; transform: scale(1.08); }
+}
+.animate-pulse-ember {
+  animation: sv-pulse-ember 2.4s ease-in-out infinite;
+}
+@keyframes sv-float {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-12px) translateX(4px); }
+}
+.animate-float {
+  animation: sv-float 6s ease-in-out infinite;
+}
+@keyframes sv-float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+.animate-float-slow {
+  animation: sv-float-slow 9s ease-in-out infinite;
+}
+@keyframes sv-spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: sv-spin-slow 40s linear infinite;
+}
+@keyframes sv-spin-rev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+.animate-spin-rev {
+  animation: sv-spin-rev 60s linear infinite;
+}
+@keyframes sv-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.sv-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(229,9,20,0.15), transparent);
+  background-size: 200% 100%;
+  animation: sv-shimmer 2.5s linear infinite;
+}
+@keyframes sv-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: sv-marquee 40s linear infinite;
+}
+@keyframes sv-fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: sv-fade-up .6s ease-out both;
+}
+@keyframes sv-ping-ring {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.animate-ping-ring {
+  animation: sv-ping-ring 2s cubic-bezier(0,0,0.2,1) infinite;
+}
+@keyframes sv-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.animate-blink {
+  animation: sv-blink 1.4s ease-in-out infinite;
+}
+
+.glass {
+  background: color-mix(in srgb, var(--card) 60%, transparent);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+}
+.glass-strong {
+  background: color-mix(in srgb, var(--background) 85%, transparent);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+}
+
+.sv-code {
+  background: var(--sv-code-bg);
+  color: var(--sv-code-text);
+}
+
+/* ───────── Premium animated social auth buttons ───────── */
+/* Exact design from the provided styled-component reference.
+   45px glassmorphic tile; on hover the BG rotates 35deg from the bottom
+   origin and the svgContainer gains a blurred translucent fill.
+   Identical styling across GitHub / Google / Microsoft. */
+.social-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+.Btn {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background-color: transparent;
+  position: relative;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all .3s;
+  -webkit-tap-highlight-color: transparent;
+}
+.Btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+.Btn .svgContainer {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  letter-spacing: 0.8px;
+  border-radius: 10px;
+  transition: all .3s;
+  border: 1px solid rgba(156, 156, 156, 0.466);
+  color: var(--foreground);
+}
+.Btn .BG {
+  position: absolute;
+  content: "";
+  width: 100%;
+  height: 100%;
+  background: #181818;
+  z-index: -1;
+  border-radius: 10px;
+  pointer-events: none;
+  transition: all .3s;
+}
+.Btn:hover .BG {
+  transform: rotate(35deg);
+  transform-origin: bottom;
+}
+.Btn:hover .svgContainer {
+  background-color: rgba(156, 156, 156, 0.466);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.Btn:active {
+  transform: scale(0.96);
+}
+.Btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* ───────── YouTube-style threaded comment connectors ───────── */
+/* Each reply row draws a curved connector linking it to the parent comment.
+   The connector is made of TWO elements that share the same vertical line so
+   there is NEVER a gap:
+   - .ct-stem  : a full-height 2px vertical line (top:0 → bottom:0) drawn for
+                 every reply that has siblings below it. This is the continuous
+                 "spine" of the thread.
+   - .ct-branch: a bottom-left rounded corner piece that ONLY draws the bottom
+                 border + the curve (no left border — the stem provides the
+                 vertical). It connects the spine to this reply's avatar.
+   The curve sits BEHIND the avatar (z-index 0) so it tucks into the circle.
+   Hovering anywhere on the reply row turns the connector red. */
+:root {
+  --sv-connector: rgba(0, 0, 0, 0.12);
+  --sv-connector-hover: #ef4444;
+}
+.dark {
+  --sv-connector: rgba(255, 255, 255, 0.18);
+  --sv-connector-hover: #f87171;
+}
+.ct-reply {
+  position: relative;
+  padding-left: 48px;   /* indent so reply avatar sits to the right of the parent avatar */
+}
+/* Continuous vertical spine — drawn for every reply except the last in a
+   thread. Runs the FULL height of the row so there is no break between the
+   curve above and the curve of the next reply below. */
+.ct-reply:not(:last-child) > .ct-stem {
+  position: absolute;
+  left: 17px;           /* aligns with parent avatar center (36px avatar → 18px center, -1 for 2px line) */
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--sv-connector);
+  z-index: 0;
+  pointer-events: auto;       /* enable hover detection */
+  transition: background .2s ease;
+  border-radius: 2px;
+}
+/* Curved branch into THIS reply's avatar.
+   Only the bottom + bottom-left radius are drawn — the vertical is provided
+   by the spine above, so the two pieces form one unbroken line. */
+.ct-reply .ct-branch {
+  position: absolute;
+  left: 17px;           /* starts at the spine */
+  top: 0;
+  width: 31px;          /* spans from 17px (spine) to 48px (reply avatar left edge) */
+  height: 18px;         /* reaches the vertical center of the 36px reply avatar */
+  border-bottom: 2px solid var(--sv-connector);
+  border-bottom-left-radius: 18px;
+  z-index: 0;
+  pointer-events: auto;       /* enable hover detection */
+  transition: border-color .2s ease;
+}
+/* Hover: turn the whole connector (stem + branch) red.
+   Triggered by hovering anywhere on the reply row OR directly on the line. */
+.ct-reply:hover > .ct-stem,
+.ct-stem:hover {
+  background: var(--sv-connector-hover);
+}
+.ct-reply:hover > .ct-branch,
+.ct-branch:hover {
+  border-bottom-color: var(--sv-connector-hover);
+}
+/* Keep avatars above the connector lines */
+.ct-avatar {
+  position: relative;
+  z-index: 1;
+}
+
+/* ───────── Print styles for PDF export ───────── */
+@media print {
+  /* Hide everything not meant for print */
+  header, footer, aside, .no-print { display: none !important; }
+  /* Show only the main scenario content */
+  body { background: white !important; color: black !important; }
+  main { padding: 0 !important; }
+  .sv-card { border: 1px solid #ddd !important; background: white !important; box-shadow: none !important; }
+  /* Ensure colors print */
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  /* Page setup */
+  @page { margin: 1.5cm; }
+  h1 { font-size: 22pt; margin-bottom: 8pt; }
+  h2 { font-size: 16pt; margin-top: 16pt; }
+  h3 { font-size: 13pt; }
+  p, li { font-size: 10pt; line-height: 1.5; }
+}

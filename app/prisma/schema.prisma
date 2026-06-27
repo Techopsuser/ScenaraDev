@@ -1,0 +1,317 @@
+// ScenarioVerse AI — Technology Scenario Intelligence Platform
+// Schema designed to be Postgres/Neon compatible (uses only universal types).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ───────────────────────── Users & Identity ─────────────────────────
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String?
+  image        String?
+  passwordHash String?
+  bio          String?
+  title        String? // e.g. "Principal Cloud Architect"
+  company      String?
+  location     String?
+  role         String   @default("member") // member | moderator | admin
+  plan         String   @default("free") // free | pro | enterprise | government
+  xp           Int      @default(0)
+  level        Int      @default(1)
+  streak       Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  accounts     Account[]
+  sessions     Session[]
+  scenarios    Scenario[]
+  solutions    Solution[]
+  votes        Vote[]
+  comments     Comment[]
+  technologies Technology[]
+  achievements UserAchievement[]
+  activities   Activity[]
+  mentorships  Mentorship[]
+  ownedItems   MarketplaceItem[]
+  purchases    Purchase[]
+  copilotChats CopilotChat[]
+  bookmarks    Bookmark[]
+  userViews    ScenarioView[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ───────────────────────── Technologies ─────────────────────────
+
+model Technology {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  slug        String   @unique
+  category    String // cloud | devops | security | ai | data | lang | framework | tool
+  icon        String?  // simple-icons slug or emoji
+  color       String?  // brand hex
+  description String?
+  popularity  Int      @default(0)
+  createdAt   DateTime @default(now())
+  createdById String?
+
+  scenarios Scenario[]
+  creator   User?      @relation(fields: [createdById], references: [id])
+
+  @@index([category])
+  @@index([slug])
+}
+
+// ───────────────────────── Scenarios ─────────────────────────
+
+model Scenario {
+  id          String   @id @default(cuid())
+  title       String
+  summary     String
+  content     String // markdown body
+  category    String   @default("incident") // incident|architecture|migration|optimization|security|deployment|failure|recovery
+  difficulty  String   @default("intermediate") // beginner|intermediate|advanced|expert
+  status      String   @default("open") // open|solved|archived
+  industry    String?  // fintech|healthcare|ecommerce|...
+  companySize String?  // startup|smb|enterprise
+  region      String?  // global region tag
+  tags        String   @default("") // comma separated
+  attachments String   @default("[]") // JSON array of {name,type,size,url}
+  views       Int      @default(0)
+  upvotes     Int      @default(0)
+  // Scenario DNA scores (0-100)
+  riskScore       Int @default(0)
+  complexityScore Int @default(0)
+  technologyScore Int @default(0)
+  learningScore   Int @default(0)
+  securityScore   Int @default(0)
+  aiConfidence    Int @default(0)
+  // AI analysis (cached)
+  aiAnalysis String? // JSON blob of structured AI output
+  authorId   String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  author       User       @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  technologies Technology[]
+  solutions    Solution[]
+  comments     Comment[]
+  bookmarks    Bookmark[]
+  userViews    ScenarioView[]
+
+  @@index([authorId])
+  @@index([category])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model ScenarioView {
+  id          String   @id @default(cuid())
+  userId      String
+  scenarioId  String
+  viewedAt    DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scenario Scenario @relation(fields: [scenarioId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, scenarioId])
+  @@index([userId])
+}
+
+model Bookmark {
+  id         String   @id @default(cuid())
+  userId     String
+  scenarioId String
+  createdAt  DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scenario Scenario @relation(fields: [scenarioId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, scenarioId])
+  @@index([userId])
+}
+
+// ───────────────────────── Solutions & Votes ─────────────────────────
+
+model Solution {
+  id          String   @id @default(cuid())
+  scenarioId  String
+  authorId    String
+  content     String
+  codeSnippet String?
+  language    String?
+  isAccepted  Boolean  @default(false)
+  isAiGenerated Boolean @default(false)
+  upvotes     Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  author   User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  scenario Scenario @relation(fields: [scenarioId], references: [id], onDelete: Cascade)
+
+  @@index([scenarioId])
+}
+
+model Vote {
+  id         String   @id @default(cuid())
+  userId     String
+  value      Int // +1 or -1
+  createdAt  DateTime @default(now())
+
+  scenarioId String?
+  solutionId String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Comment {
+  id         String   @id @default(cuid())
+  scenarioId String
+  authorId   String
+  parentId   String?
+  content    String
+  createdAt  DateTime @default(now())
+
+  author   User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  scenario Scenario  @relation(fields: [scenarioId], references: [id], onDelete: Cascade)
+  parent   Comment?  @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies  Comment[] @relation("CommentReplies")
+
+  @@index([scenarioId])
+  @@index([parentId])
+}
+
+// ───────────────────────── Gamification ─────────────────────────
+
+model Achievement {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  description String
+  icon        String
+  xpReward    Int      @default(50)
+  tier        String   @default("bronze") // bronze|silver|gold|platinum
+
+  users UserAchievement[]
+}
+
+model UserAchievement {
+  id            String   @id @default(cuid())
+  userId        String
+  achievementId String
+  earnedAt      DateTime @default(now())
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievement Achievement @relation(fields: [achievementId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, achievementId])
+}
+
+model Activity {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String // scenario_posted|solution_posted|vote|achievement|level_up|login
+  detail    String
+  xpAwarded Int      @default(0)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// ───────────────────────── AI Mentorship ─────────────────────────
+
+model Mentorship {
+  id        String   @id @default(cuid())
+  userId    String
+  goal      String // e.g. "Master Kubernetes security"
+  level     Int      @default(1)
+  progress  Int      @default(0) // 0-100
+  plan      String   @default("[]") // JSON learning journey
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ───────────────────────── Marketplace ─────────────────────────
+
+model MarketplaceItem {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  category    String // template|architecture|playbook|guide|training|pack
+  price       Int      @default(0) // in credits
+  content     String   @default("") // markdown payload or link
+  thumbnail   String?
+  downloads   Int      @default(0)
+  rating      Float    @default(0)
+  sellerId    String
+  createdAt   DateTime @default(now())
+
+  seller    User       @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+  purchases Purchase[]
+}
+
+model Purchase {
+  id        String   @id @default(cuid())
+  itemId    String
+  userId    String
+  pricePaid Int
+  createdAt DateTime @default(now())
+
+  item MarketplaceItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  user User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([itemId, userId])
+}
+
+// ───────────────────────── AI Copilot ─────────────────────────
+
+model CopilotChat {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String   @default("New conversation")
+  messages  String   @default("[]") // JSON array
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
